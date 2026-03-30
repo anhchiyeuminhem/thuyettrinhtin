@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Manchester United - Huyền Thoại Vượt Thời Gian</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Roboto for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef9f0;
+            color: #1e1a1a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* brand colors: red, black, gold accent */
+        :root {
+            --mu-red: #DA291C;
+            --mu-black: #101010;
+            --mu-gold: #F3B23A;
+            --mu-darkgray: #2C2C2C;
+            --light-bg: #fffaf3;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header hero */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(218,41,28,0.75) 100%), url('https://images.unsplash.com/photo-1522778119026-d647f0598c20?q=80&w=2070&auto=format');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 120px 0 100px;
+            text-align: center;
+            border-bottom: 6px solid var(--mu-gold);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            letter-spacing: -0.5px;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            color: #FFD966;
+            margin-top: 20px;
+            font-weight: 500;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .established {
+            color: rgba(255,255,240,0.9);
+            margin-top: 25px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* section styling */
+        .section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-alt {
+            background-color: #fff5ec;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--mu-red);
+            border-radius: 2px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #f0e2d0;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px rgba(0,0,0,0.1);
+        }
+
+        .info-card i {
+            font-size: 2.4rem;
+            color: var(--mu-red);
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .info-card p, .info-card li {
+            color: #2d2a24;
+            line-height: 1.55;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            background: white;
+            border-left: 5px solid var(--mu-red);
+            padding: 20px 28px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .timeline-year {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--mu-red);
+            margin-bottom: 10px;
+        }
+
+        .stat-badge {
+            background: var(--mu-black);
+            color: white;
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .honor-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .honor-tag {
+            background: #f5e7da;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #a52216;
+        }
+
+        footer {
+            background: #0f0e0c;
+            color: #cccbc7;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .section-title { font-size: 2rem; }
+            .container { padding: 0 20px; }
+            .section { padding: 50px 0; }
+        }
+
+        .btn-mu {
+            display: inline-block;
+            background: var(--mu-red);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-mu:hover {
+            background: #b81f12;
+            transform: scale(1.02);
+        }
+
+        blockquote {
+            font-style: italic;
+            border-left: 4px solid var(--mu-gold);
+            background: #fff3e6;
+            padding: 18px 28px;
+            border-radius: 24px;
+            margin: 25px 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <h1>MANCHESTER UNITED</h1>
+        <div class="tagline">"Youth, Courage, Greatness"</div>
+        <div class="established">Thành lập 1878 · Newton Heath LYR · Huyền thoại vươn tầm thế giới</div>
+    </div>
+</header>
+
+<main>
+    <!-- LỊCH SỬ HÌNH THÀNH (dài, chi tiết) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📜 Lịch sử hình thành & những chương vàng</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1878 – 1902: Khởi nguồn Newton Heath</div>
+                    <p>Câu lạc bộ được thành lập với tên gọi Newton Heath LYR F.C. bởi những công nhân ngành đường sắt. Năm 1902, sau khi gặp khủng hoảng tài chính, đội bóng được cứu trợ và đổi tên thành Manchester United. Màu áo đỏ huyền thoại xuất hiện từ những năm đầu thế kỷ 20. Ngay trong giai đoạn sơ khai, Quỷ đỏ đã giành chức vô địch First Division lần đầu tiên vào mùa giải 1907–08 và FA Cup 1909, khẳng định vị thế tại thành Manchester.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1945 – 1969: Kỷ nguyên Sir Matt Busby & "Busby Babes"</div>
+                    <p>Sir Matt Busby tiếp quản đội bóng với triết lý đột phá, trẻ hóa và chơi tấn công cống hiến. Ông xây dựng thế hệ "Busby Babes" lừng lẫy, những tài năng trẻ xuất sắc. Ngày 6 tháng 2 năm 1958, thảm họa Munich xảy ra – chuyến bay mang số hiệu 609 gặp nạn, cướp đi sinh mạng của 8 cầu thủ cùng 15 thành viên. Sir Matt Busby sống sót sau chấn thương và kiên cường tái thiết đội bóng. Chỉ 10 năm sau, năm 1968, Manchester United trở thành câu lạc bộ Anh đầu tiên vô địch European Cup (Cúp C1 châu Âu) với chiến thắng 4-1 trước Benfica, bước lên đỉnh châu lục. Đó là biểu tượng của sự phục sinh và tinh thần bất diệt.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1986 – 2013: Thời đại Sir Alex Ferguson – Bá chủ Premier League</div>
+                    <p>Sir Alex Ferguson đến năm 1986 và mất vài năm để xây dựng đế chế. Chức vô địch Premier League đầu tiên đến mùa 1992–93, chấm dứt 26 năm chờ đợi. "Fergie" dẫn dắt MU thống trị bóng đá Anh với 13 chức vô địch Premier League, 5 FA Cup và 4 League Cup. Đỉnh cao lịch sử là cú ăn ba vĩ đại mùa 1998–99: Ngoại hạng Anh, FA Cup và Champions League, với chiến thắng thần kỳ 2–1 trước Bayern Munich tại Nou Camp. Năm 2008, United lại đăng quang Champions League sau chiến thắng trước Chelsea trên chấm phạt đền, cùng Premier League và FIFA Club World Cup. Ferguson giải nghệ năm 2013 sau 26 năm huy hoàng, để lại di sản đồ sộ và biệt danh “Sir Alex” bất tử.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2013 – nay: Hành trình tái thiết và khát vọng phục hưng</div>
+                    <p>Sau Sir Alex, Manchester United trải qua nhiều biến động với các HLV David Moyes, Louis van Gaal, José Mourinho, Ole Gunnar Solskjær. Dù vẫn giành các danh hiệu như FA Cup (2016), Europa League (2017), League Cup (2017, 2023) và FA Cup 2024, Quỷ đỏ đang từng bước tái thiết dưới thời HLV Erik ten Hag và ban lãnh đạo mới (INEOS). Với bề dày lịch sử và tầm nhìn chiến lược, MU tiếp tục hướng tới việc khôi phục vị thế thống trị nước Anh và châu Âu. Giai đoạn mới hứa hẹn những cột mốc sáng giá.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÁC GIAI ĐOẠN PHÁT TRIỂN CHUYÊN SÂU -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">🏆 Các giai đoạn phát triển – những bước ngoặt vĩ đại</h2>
+            <div class="card-grid">
+                <div class="info-card"><i class="fas fa-futbol"></i><h3>Thời kỳ Busby (1945-1969)</h3><p>Không chỉ đem về European Cup đầu tiên, Sir Matt Busby còn tạo nên lối chơi hào hoa, đề cao đào tạo trẻ. Học viện trở thành trái tim, tạo nên lứa "Busby Babes" huyền thoại. Dù Munich là mất mát lớn nhất lịch sử thể thao, tinh thần vượt khó trở thành DNA của MU.</p></div>
+                <div class="info-card"><i class="fas fa-trophy"></i><h3>Kỷ nguyên vàng Ferguson (1986-2013)</h3><p>Sir Alex biến MU thành hiện tượng toàn cầu. 13 Premier League, 2 Champions League, 5 FA Cup, vô số kỷ lục. Lứa "Class of '92" (Giggs, Scholes, Beckham, Neville) trở thành hình mẫu thành công từ học viện. United dưới thời Ferguson là thương hiệu chiến thắng, doanh thu và sức hút bậc nhất thế giới.</p></div>
+                <div class="info-card"><i class="fas fa-chart-line"></i><h3>Thương mại hóa & bành trướng toàn cầu (2000-2020)</h3><p>Từ những chuyến du đấu châu Á, Mỹ, MU xây dựng đế chế tiếp thị, ký hợp đồng tài trợ kỷ lục (AON, Chevrolet, TeamViewer, Snapdragon). Dù sở hữu bởi gia đình Glazer từ 2005 gây tranh cãi, thương hiệu vẫn đứng top đầu thế giới, giá trị lên tới hơn 6 tỷ USD.</p></div>
+                <div class="info-card"><i class="fas fa-dharmachakra"></i><h3>Giai đoạn tái cấu trúc & INEOS (2024 trở đi)</h3><p>Sir Jim Ratcliffe tiếp quản mảng thể thao, hướng đến hiện đại hóa Old Trafford, cải thiện học viện và tái lập bản sắc chiến thắng. Kỷ nguyên mới hứa hẹn mang lại sự ổn định về mặt chiến lược và thể thao, cùng khát vọng trở lại đỉnh cao Premier League.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KINH TẾ - TÀI CHÍNH CHI TIẾT -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💰 Kinh tế & sức mạnh tài chính – Đế chế thương mại</h2>
+            <div class="card-grid">
+                <div class="info-card"><i class="fas fa-chart-simple"></i><h3>Doanh thu kỷ lục & Deloitte Money League</h3><p>Manchester United thường xuyên nằm trong top 3 câu lạc bộ giàu nhất thế giới theo báo cáo Deloitte. Năm 2023, doanh thu đạt 648 triệu bảng Anh, với nguồn thu từ bản quyền truyền hình (Premier League & Champions League), thương mại (tài trợ áo đấu, đối tác toàn cầu) và vé sân nhà. Old Trafford với sức chứa hơn 74.000 luôn kín chỗ, mang lại doanh thu matchday lớn nhất nước Anh.</p></div>
+                <div class="info-card"><i class="fas fa-handshake"></i><h3>Hợp đồng tài trợ & bản quyền thương hiệu</h3><p>Năm 2024, MU ký thỏa thuận kỷ lục với Snapdragon (trị giá 60 triệu bảng/năm) trở thành nhà tài trợ áo đấu chính. Trước đó, Chevrolet (2014-2021) là bản hợp đồng trị giá 450 triệu bảng trong 7 năm. Hãng thể thao Adidas cũng ký hợp đồng dài hạn trị giá 900 triệu bảng (10 năm). Các đối tác toàn cầu như DHL, Tag Heuer, Cadbury... củng cố vị thế thương hiệu số 1 hành tinh.</p></div>
+                <div class="info-card"><i class="fas fa-chart-line"></i><h3>Ảnh hưởng của Glazer & làn sóng phản đối</h3><p>Gia đình Glazer tiếp quản MU năm 2005 thông qua thương vụ vay nợ, khiến CLB gánh khoản nợ lớn hơn 500 triệu bảng. Dù doanh thu liên tục tăng trưởng, một bộ phận CĐV luôn phản đối mô hình sở hữu. Từ năm 2024, sự tham gia của INEOS đem lại luồng gió mới, cam kết đầu tư vào cơ sở hạ tầng và tái thiết đội bóng bền vững. Giá trị thương hiệu MU hiện được Forbes định giá khoảng 6,55 tỷ USD, là một trong những CLB thể thao giá trị nhất thế giới.</p></div>
+                <div class="info-card"><i class="fas fa-building"></i><h3>Học viện & đầu tư cầu thủ</h3><p>United chi tiêu mạnh tay trên TTCN với các thương vụ kỷ lục như Paul Pogba (89 triệu bảng), Antony (86 triệu bảng), Harry Maguire (80 triệu bảng). Song song, học viện Carrington vẫn sản sinh ngôi sao như Marcus Rashford, Kobbie Mainoo, Alejandro Garnacho — thể hiện cam kết với triết lý trẻ hóa và phát triển bền vững lâu dài.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TẦM ẢNH HƯỞNG TOÀN CẦU & VĂN HÓA -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">🌍 Tầm ảnh hưởng toàn cầu – Biểu tượng văn hóa</h2>
+            <div class="card-grid">
+                <div class="info-card"><i class="fas fa-users"></i><h3>Người hâm mộ & cộng đồng</h3><p>Manchester United tự hào có hơn 1,1 tỷ người hâm mộ trên toàn thế giới, là CLB có lượng fan lớn nhất hành tinh. Các chi hội chính thức hiện diện tại 70+ quốc gia, từ châu Á, châu Phi đến châu Mỹ. Tại Việt Nam, MU là đội bóng được yêu thích nhất với hàng triệu cổ động viên cuồng nhiệt. Khẩu hiệu "United we stand" kết nối cộng đồng toàn cầu.</p></div>
+                <div class="info-card"><i class="fab fa-instagram"></i><h3>Sức hút truyền thông & mạng xã hội</h3><p>MU đứng đầu thế giới về tương tác mạng xã hội: hơn 150 triệu followers trên Instagram, 110 triệu trên Facebook, 40 triệu trên TikTok. Mỗi thông báo chuyển nhượng hoặc trận đấu lớn thu hút hàng tỷ lượt tiếp cận. Đây là minh chứng cho sức ảnh hưởng vượt xa sân cỏ, trở thành một hiện tượng văn hóa đại chúng.</p></div>
+                <div class="info-card"><i class="fas fa-hand-holding-heart"></i><h3>Quỹ Manchester United & trách nhiệm xã hội</h3><p>Manchester United Foundation sử dụng sức mạnh của bóng đá để truyền cảm hứng cho giới trẻ, hỗ trợ cộng đồng ở Greater Manchester và trên toàn cầu. Hàng năm CLB đóng góp hàng triệu bảng cho các hoạt động từ thiện, giáo dục và phát triển thanh thiếu niên. Tinh thần “không chỉ là câu lạc bộ” lan tỏa mạnh mẽ.</p></div>
+                <div class="info-card"><i class="fas fa-plane"></i><h3>Du đấu quốc tế & thương hiệu toàn cầu</h3><p>Các chuyến du đấu mùa hè của Quỷ đỏ luôn phá kỷ lục về doanh thu và sức hút, góp phần quảng bá thương hiệu bóng đá Anh. Từ Mỹ, Thái Lan, Singapore đến Úc, MU là biểu tượng của sự chuyên nghiệp và tinh thần thể thao đỉnh cao. Sự hiện diện của MU góp phần thúc đẩy nền kinh tế địa phương và nuôi dưỡng thế hệ người hâm mộ mới.</p></div>
+            </div>
+            <blockquote>
+                “Manchester United không chỉ là một câu lạc bộ bóng đá, nó là một tôn giáo toàn cầu, nơi lịch sử, niềm kiêu hãnh và khát vọng hội tụ.”
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- DANH HIỆU & THÀNH TÍCH ĐỒ SỘ -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🏅 Phòng truyền thống – Bộ sưu tập danh hiệu vĩ đại</h2>
+            <div class="card-grid">
+                <div class="info-card"><i class="fas fa-trophy"></i><h3>Quốc nội (Anh)</h3><div class="honor-list"><span class="honor-tag">🏆 Premier League / First Division: 20</span><span class="honor-tag">🥇 FA Cup: 13</span><span class="honor-tag">🏆 EFL Cup: 6</span><span class="honor-tag">⚽ FA Community Shield: 21</span></div><p>Kỷ lục 20 lần vô địch quốc gia, nhiều nhất lịch sử nước Anh, khẳng định vị thế ông vua của bóng đá xứ sương mù.</p></div>
+                <div class="info-card"><i class="fas fa-globe"></i><h3>Châu Âu & Thế giới</h3><div class="honor-list"><span class="honor-tag">🌟 UEFA Champions League: 3 (1968, 1999, 2008)</span><span class="honor-tag">🏆 UEFA Europa League: 1 (2017)</span><span class="honor-tag">🌍 FIFA Club World Cup: 1 (2008)</span><span class="honor-tag">🏆 UEFA Super Cup: 1 (1991)</span><span class="honor-tag">🏆 European Cup Winners' Cup: 1 (1991)</span></div><p>Bộ sưu tập đồ sộ, đặc biệt cú ăn ba lịch sử 1999 và cú đúp Champions League - Premier League 2008.</p></div>
+                <div class="info-card"><i class="fas fa-chart-line"></i><h3>Kỷ lục & thành tích đặc biệt</h3><p>Chuỗi 20 năm liên tiếp góp mặt ở Champions League (1996–2014). Giành nhiều Premier League nhất (13 dưới thời Ferguson). Bất bại 36 trận liên tiếp mùa 1998–99 trên mọi đấu trường. Vua phá lưới mọi thời đại: Wayne Rooney (253 bàn). Số trận nhiều nhất: Ryan Giggs (963 trận). Thành tích sân nhà Old Trafford khủng khiếp với sức chứa hơn 74.000, luôn kín chỗ trong suốt 15 năm qua.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HUYỀN THOẠI VÀ NHỮNG CON SỐ VÀNG -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">✨ Huyền thoại & những cái tên bất tử</h2>
+            <div class="card-grid">
+                <div class="info-card"><i class="fas fa-crown"></i><h3>Sir Bobby Charlton</h3><p>Biểu tượng sống sót sau thảm họa Munich, cầu thủ xuất sắc nhất lịch sử MU và bóng đá Anh. Ông đoạt Quả bóng vàng 1966, cùng European Cup 1968 và World Cup 1966. Ghi 249 bàn cho Quỷ đỏ.</p></div>
+                <div class="info-card"><i class="fas fa-user-ninja"></i><h3>Sir Alex Ferguson</h3><p>HLV vĩ đại nhất lịch sử bóng đá, người đưa MU lên đỉnh thế giới. 38 danh hiệu lớn nhỏ, biến Quỷ đỏ thành thương hiệu toàn cầu.</p></div>
+                <div class="info-card"><i class="fas fa-star"></i><h3>Ryan Giggs, Paul Scholes, David Beckham</h3><p>“Class of 92” huyền thoại, đại diện cho lứa trẻ vàng đưa MU thống trị Premier League. Giggs giữ kỷ lục 13 lần vô địch Premier League, 963 trận.</p></div>
+                <div class="info-card"><i class="fas fa-bolt"></i><h3>Eric Cantona, Wayne Rooney, Cristiano Ronaldo</h3><p>Cantona – vị vua Old Trafford, khơi dậy kỷ nguyên thống trị. Rooney – chân sút vĩ đại nhất lịch sử. Ronaldo – siêu sao toàn cầu, Quả bóng vàng 2008 tại MU.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SÂN VẬN ĐỘNG & CƠ SỞ VẬT CHẤT -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🏟️ Nhà hát của những giấc mơ – Old Trafford</h2>
+            <div class="card-grid">
+                <div class="info-card"><i class="fas fa-home"></i><h3>Old Trafford</h3><p>Khánh thành năm 1910, sân vận động lớn thứ hai nước Anh với sức chứa 74.310 chỗ ngồi. Được mệnh danh “The Theatre of Dreams” (Nhà hát của những giấc mơ) bởi huyền thoại Sir Bobby Charlton. Nơi đây chứng kiến vô số khoảnh khắc lịch sử, các bức tượng Matt Busby, Alex Ferguson, “United Trinity” (Best, Law, Charlton) đứng sừng sững ngoài sân. Dự án cải tạo mới đang được lên kế hoạch để nâng cấp lên 90.000 chỗ, giữ vững vị thế biểu tượng.</p></div>
+                <div class="info-card"><i class="fas fa-dumbbell"></i><h3>Trung tâm huấn luyện Carrington</h3><p>Cơ sở đào tạo hiện đại bậc nhất thế giới, trang bị công nghệ tiên tiến, 14 sân tập, khu phục hồi chức năng. Học viện Manchester United nổi tiếng với sản phẩm chất lượng cao, duy trì triết lý phát triển cầu thủ trẻ từ địa phương.</p></div>
+                <div class="info-card"><i class="fas fa-museum"></i><h3>Bảo tàng & trải nghiệm người hâm mộ</h3><p>Bảo tàng MU tại Old Trafford lưu giữ các cúp, hiện vật lịch sử, ký ức Munich. Các tour tham quan sân vận động thu hút hàng triệu du khách mỗi năm, góp phần tạo nên nguồn thu và gắn kết cộng đồng fan hâm mộ toàn thế giới.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TƯƠNG LAI VÀ TẦM NHÌN -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">🔮 Tương lai & những thách thức – Khát vọng phục hưng</h2>
+            <div class="info-card" style="max-width: 100%;">
+                <i class="fas fa-chart-line"></i>
+                <h3>Chiến lược mới: INEOS & sự ổn định bền vững</h3>
+                <p>Với sự tham gia của tập đoàn INEOS (Jim Ratcliffe), Manchester United hướng đến mô hình quản trị hiện đại, cải tổ tuyển trạch, đầu tư trọng tâm vào cơ sở hạ tầng và giữ vững tinh thần chiến thắng. Ban lãnh đạo cam kết đưa Quỷ đỏ trở lại cuộc đua vô địch Premier League và Champions League trong giai đoạn tới. Cùng với sự phát triển của thương hiệu toàn cầu, MU đặt mục tiêu tăng trưởng bền vững, khai thác tối đa giá trị văn hóa và lịch sử để viết tiếp những chương mới.</p>
+                <div class="honor-list" style="margin-top: 15px;"><span class="honor-tag">🎯 Cải tổ đội ngũ y tế</span><span class="honor-tag">🏗️ Nâng cấp Old Trafford</span><span class="honor-tag">🌟 Trở lại đỉnh cao châu Âu</span></div>
+                <blockquote style="margin-top: 24px;">“Không bao giờ là đủ với Manchester United – chúng tôi luôn khao khát vinh quang, tiếp nối di sản và làm rạng danh màu áo Đỏ.”</blockquote>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div style="margin-bottom: 20px;"><i class="fas fa-futbol" style="font-size: 2rem; color: #DA291C;"></i></div>
+        <p style="max-width: 700px; margin: 0 auto 20px;">Manchester United Football Club – Biểu tượng vĩnh cửu của bóng đá thế giới. Từ thảm họa Munich đến cú ăn ba lịch sử, tinh thần chiến đấu và niềm tự hào luôn chảy trong huyết mạch Quỷ đỏ. #MUFC #GloryGloryManUnited</p>
+        <p>© 2025 · Dành cho người hâm mộ toàn cầu · Trang thông tin tổng hợp về lịch sử, kinh tế & tầm ảnh hưởng</p>
+    </div>
+</footer>
+
+</body>
+</html>
